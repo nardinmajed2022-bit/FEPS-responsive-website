@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty of Economics & Political Science</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-bg: #0f1923;
+            --dark-blue: #1a2a3f;
+            --teal: #16a085;
+            --light-gray: #f5f5f5;
+            --text-dark: #2c3e50;
+            --text-light: #ecf0f1;
+            --border-gray: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Optimized header for true mobile-first */
+        header {
+            background: var(--dark-blue);
+            padding: clamp(8px, 3vw, 12px) clamp(12px, 4vw, 16px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: clamp(8px, 3vw, 16px);
+        }
+
+        .logo {
+            width: clamp(32px, 8vw, 40px);
+            height: clamp(32px, 8vw, 40px);
+            background: var(--teal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: clamp(12px, 3vw, 18px);
+            flex-shrink: 0;
+        }
+
+        .nav-top {
+            display: flex;
+            gap: clamp(10px, 2vw, 20px);
+            align-items: center;
+            color: var(--text-light);
+            font-size: clamp(10px, 2vw, 12px);
+        }
+
+        .nav-top a {
+            color: var(--text-light);
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-top a:hover {
+            color: var(--teal);
+        }
+
+        /* Made search box fully responsive with clamp */
+        .search-box {
+            display: flex;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .search-box input {
+            padding: clamp(4px, 2vw, 6px) clamp(6px, 2vw, 10px);
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: clamp(10px, 2vw, 12px);
+            min-width: clamp(80px, 20vw, 150px);
+        }
+
+        .search-box button {
+            padding: clamp(4px, 2vw, 6px) clamp(10px, 2vw, 14px);
+            background: var(--teal);
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: clamp(10px, 2vw, 12px);
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+
+        .search-box button:hover {
+            background: #0f7d61;
+        }
+
+        /* Main nav with better responsive wrapping */
+        .main-nav {
+            background: var(--dark-bg);
+            padding: clamp(10px, 3vw, 15px) clamp(12px, 4vw, 24px);
+            display: flex;
+            gap: clamp(12px, 3vw, 30px);
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            justify-content: center;
+        }
+
+        .main-nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: clamp(9px, 2vw, 11px);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+        }
+
+        .main-nav a:hover {
+            color: var(--teal);
+        }
+
+        /* Hero with improved responsive padding */
+        .hero {
+            background: linear-gradient(rgba(15,25,35,0.6), rgba(15,25,35,0.6)),
+                        url('/placeholder.svg?height=400&width=1400') center/cover;
+            background-attachment: fixed;
+            min-height: clamp(250px, 50vh, 400px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            color: white;
+            text-align: center;
+            padding: clamp(30px, 8vw, 50px) clamp(12px, 4vw, 16px);
+        }
+
+        .hero-content h1 {
+            font-size: clamp(18px, 5.5vw, 42px);
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: clamp(15px, 3vw, 20px);
+            line-height: 1.2;
+        }
+
+        .hero-content h1 .highlight {
+            color: var(--teal);
+            font-weight: 600;
+        }
+
+        .hero-button {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            padding: clamp(8px, 2vw, 10px) clamp(15px, 3vw, 20px);
+            border: 1px solid rgba(255,255,255,0.3);
+            cursor: pointer;
+            font-size: clamp(10px, 2vw, 11px);
+            border-radius: 3px;
+            margin-top: clamp(15px, 3vw, 20px);
+            transition: background 0.2s;
+        }
+
+        .hero-button:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        /* Welcome with better grid and padding */
+        .welcome {
+            background: white;
+            padding: clamp(30px, 6vw, 50px) clamp(12px, 4vw, 24px);
+        }
+
+        .welcome-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(20px, 5vw, 30px);
+        }
+
+        .welcome-header {
+            color: var(--teal);
+            font-size: clamp(11px, 2.5vw, 12px);
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: clamp(10px, 2vw, 15px);
+            border-top: 3px solid var(--teal);
+            padding-top: clamp(8px, 2vw, 12px);
+        }
+
+        .welcome-text {
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        .welcome-text p {
+            margin-bottom: clamp(8px, 2vw, 12px);
+            font-size: clamp(12px, 2.5vw, 13px);
+        }
+
+        .welcome-text a {
+            color: var(--teal);
+            text-decoration: none;
+        }
+
+        /* Calendar with responsive sizing */
+        .calendar-box {
+            background: var(--light-gray);
+            padding: clamp(12px, 3vw, 16px);
+            border-radius: 6px;
+            width: 100%;
+        }
+
+        .calendar-header {
+            font-weight: 600;
+            margin-bottom: clamp(10px, 2vw, 12px);
+            font-size: clamp(11px, 2.5vw, 12px);
+        }
+
+        .calendar {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: clamp(10px, 2vw, 11px);
+        }
+
+        .calendar th, .calendar td {
+            padding: clamp(4px, 1.5vw, 6px);
+            text-align: center;
+            border: 1px solid var(--border-gray);
+        }
+
+        .calendar th {
+            background: var(--teal);
+            color: white;
+            font-weight: 600;
+        }
+
+        .calendar td {
+            background: white;
+        }
+
+        .calendar td.today {
+            background: var(--teal);
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Cards with responsive padding and gaps */
+        .cards-section {
+            background: white;
+            padding: clamp(30px, 6vw, 50px) clamp(12px, 4vw, 24px);
+        }
+
+        .cards-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(16px, 4vw, 24px);
+            auto-fit: auto;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border-gray);
+            border-radius: 6px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+        }
+
+        .card-image {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: clamp(12px, 2.5vw, 13px);
+            text-align: center;
+            padding: clamp(12px, 3vw, 16px);
+        }
+
+        .card-content {
+            padding: clamp(15px, 3vw, 20px);
+        }
+
+        .card-title {
+            font-size: clamp(13px, 2.5vw, 15px);
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: clamp(8px, 2vw, 10px);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-description {
+            font-size: clamp(12px, 2.5vw, 13px);
+            color: #7f8c8d;
+            margin-bottom: clamp(8px, 2vw, 12px);
+            line-height: 1.6;
+        }
+
+        .card-button {
+            background: var(--dark-blue);
+            color: white;
+            padding: clamp(7px, 2vw, 9px) clamp(14px, 3vw, 18px);
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: clamp(11px, 2vw, 12px);
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .card-button:hover {
+            background: var(--teal);
+        }
+
+        /* Why section with responsive layout */
+        .why-section {
+            background: var(--dark-bg);
+            padding: clamp(30px, 6vw, 50px) clamp(12px, 4vw, 24px);
+            text-align: center;
+        }
+
+        .why-section h2 {
+            color: var(--teal);
+            font-size: clamp(16px, 5vw, 24px);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: clamp(20px, 5vw, 30px);
+        }
+
+        .faces-grid {
+            max-width: 100%;
+            width: min(90vw, 500px);
+            margin: 0 auto;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            aspect-ratio: 1;
+        }
+
+        .faces-image {
+            width: 100%;
+            height: 100%;
+            border: 3px solid white;
+            background: url('/placeholder.svg?height=400&width=400');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .play-button {
+            position: absolute;
+            width: clamp(50px, 12vw, 60px);
+            height: clamp(50px, 12vw, 60px);
+            background: var(--teal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+        }
+
+        .play-button::after {
+            content: '▶';
+            color: white;
+            font-size: clamp(16px, 4vw, 24px);
+            margin-left: 3px;
+        }
+
+        /* Facts section with responsive grid */
+        .facts-section {
+            background: white;
+            padding: clamp(30px, 6vw, 50px) clamp(12px, 4vw, 24px);
+            text-align: center;
+        }
+
+        .facts-title {
+            color: var(--teal);
+            font-size: clamp(16px, 5vw, 24px);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: clamp(20px, 5vw, 30px);
+        }
+
+        .facts-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: clamp(15px, 4vw, 20px);
+        }
+
+        .fact {
+            padding: clamp(12px, 3vw, 20px) clamp(8px, 2vw, 10px);
+        }
+
+        .fact-number {
+            font-size: clamp(22px, 6vw, 42px);
+            font-weight: 700;
+            color: var(--teal);
+            margin-bottom: clamp(6px, 2vw, 8px);
+        }
+
+        .fact-label {
+            font-size: clamp(11px, 2.5vw, 12px);
+            color: var(--text-dark);
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        /* Collaborators with responsive grid */
+        .collaborators-section {
+            background: white;
+            padding: clamp(30px, 6vw, 50px) clamp(12px, 4vw, 24px);
+            text-align: center;
+        }
+
+        .collaborators-title {
+            color: var(--teal);
+            font-size: clamp(16px, 5vw, 24px);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: clamp(20px, 5vw, 30px);
+        }
+
+        .collaborators {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: clamp(12px, 3vw, 20px);
+            align-items: center;
+        }
+
+        .logo-box {
+            height: clamp(70px, 15vw, 90px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light-gray);
+            border-radius: 6px;
+            padding: clamp(12px, 3vw, 16px);
+            font-size: clamp(11px, 2.5vw, 12px);
+            font-weight: 600;
+            color: #7f8c8d;
+            text-align: center;
+        }
+
+        .logo-box img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        /* Footer with responsive grid */
+        footer {
+            background: var(--dark-blue);
+            color: var(--text-light);
+            padding: clamp(20px, 5vw, 30px) clamp(12px, 4vw, 24px) clamp(10px, 3vw, 15px);
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: clamp(16px, 4vw, 24px);
+            margin-bottom: clamp(16px, 3vw, 24px);
+        }
+
+        .footer-section h3 {
+            font-size: clamp(11px, 2.5vw, 12px);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: clamp(8px, 2vw, 12px);
+            color: white;
+        }
+
+        .footer-section a {
+            display: block;
+            font-size: clamp(11px, 2.5vw, 12px);
+            color: var(--text-light);
+            text-decoration: none;
+            margin-bottom: clamp(4px, 1vw, 6px);
+            transition: color 0.2s;
+        }
+
+        .footer-section a:hover {
+            color: var(--teal);
+        }
+
+        .footer-section p {
+            font-size: clamp(11px, 2.5vw, 12px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: clamp(12px, 3vw, 16px);
+            text-align: center;
+            font-size: clamp(10px, 2vw, 11px);
+            color: #95a5a6;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: clamp(8px, 2vw, 12px);
+            justify-content: center;
+            margin-top: clamp(8px, 2vw, 12px);
+        }
+
+        .social-icons a {
+            width: clamp(24px, 5vw, 28px);
+            height: clamp(24px, 5vw, 28px);
+            background: var(--teal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            margin: 0;
+            transition: background 0.2s;
+            font-size: clamp(12px, 3vw, 14px);
+        }
+
+        .social-icons a:hover {
+            background: #0f7d61;
+        }
+
+        /* Optimized breakpoints for better responsiveness */
+        @media (min-width: 640px) {
+            .welcome-container {
+                grid-template-columns: 1fr 300px;
+                gap: clamp(20px, 4vw, 24px);
+            }
+
+            .cards-container {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+
+            .collaborators {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .facts-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .welcome-container {
+                grid-template-columns: 1fr 320px;
+            }
+
+            .cards-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .collaborators {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .facts-container {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        /* Prevent any horizontal scrolling and force full-width fitting */
+html, body {
+    width: 100%;
+    overflow-x: hidden; /* Crucial: hides horizontal overflow */
+    margin: 0;
+    padding: 0;
+}
+
+/* Ensure all major sections don't cause overflow */
+header, .main-nav, .hero, .welcome, .cards-section, 
+.why-section, .facts-section, .collaborators-section, footer {
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+/* Reduce horizontal padding on small screens to prevent overflow */
+@media (max-width: 480px) {
+    header, .main-nav, .hero, .welcome, .cards-section, 
+    .why-section, .facts-section, .collaborators-section, footer {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+    
+    .header-container, .welcome-container, .cards-container, 
+    .facts-container, .collaborators, .footer-container {
+        padding-left: 0;
+        padding-right: 0;
+    }
+    
+    .main-nav {
+        gap: 12px;
+        padding: 10px 8px;
+        justify-content: flex-start; /* Prevent centering from pushing content off-screen */
+        overflow-x: auto; /* Allow horizontal scroll only on nav if needed */
+        white-space: nowrap;
+    }
+    
+    .main-nav a {
+        font-size: 10px;
+    }
+    .hero-content h1 {
+        font-size: 16px;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 880px) {
+    header, .main-nav, .hero, .welcome, .cards-section, 
+    .why-section, .facts-section, .collaborators-section, footer {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+    .hero-content h1 {
+        font-size: 20px;
+    }
+}
+
+/* Optional: Make main containers truly full-width */
+.welcome-container, .cards-container, .facts-container, 
+.collaborators, .footer-container {
+    padding-left: 0;
+    padding-right: 0;
+    width: 100%;
+}
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo">FEPS</div>
+            <nav class="nav-top">
+                <a href="index.html">Home</a>
+                <a href="#about">About</a>
+                <a href="#events">Events</a>
+                <a href="contact.html">Contact Us</a>
+            </nav>
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <button>Go</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN NAV -->
+    <nav class="main-nav">
+        <a href="#about">ABOUT US</a>
+        <a href="#admissions">ADMISSIONS</a>
+        <a href="#departments">DEPARTMENTS</a>
+        <a href="#students">STUDENTS</a>
+        <a href="library.html">LIBRARY</a>
+        <a href="#research">RESEARCH</a>
+        <a href="#special">SPECIAL UNITS</a>
+        <a href="#services">E-SERVICES</a>
+        <a href="#news">NEWS</a>
+        <a href="#more">All</a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>COMMITMENTS.<span class="highlight">EXCELLENCE</span>...<span class="highlight">DISTINCTION</span></h1>
+            <button class="hero-button">FEPS - USIC JOINT COMM. CENTER 2024</button>
+        </div>
+    </section>
+
+    <!-- WELCOME SECTION -->
+    <section class="welcome">
+        <div class="welcome-container">
+            <div>
+                <h2 class="welcome-header">WELCOME STATEMENT</h2>
+                <div class="welcome-text">
+                    <p><strong>Dear students, Sons and Daughters</strong></p>
+                    <p>May the peace, blessings, and mercy of God be upon you</p>
+                    <p>I would like to congratulate you on joining the Faculty of Economics and Political Science. The journey is one of the most prestigious Cairo University. Our faculty started in the academic year 1960/1961 when the School of Economics was established by its pioneering staff.</p>
+                    <p><strong>Dear students:</strong></p>
+                    <p>The college has obtained the following:</p>
+                    <ul style="margin-left: 20px; font-size: 13px;">
+                        <li>Accreditation from the National Authority in 2013/2012, and was renewed in 2016/2017</li>
+                        <li>3.9 obtained from the certificates... <a href="#more">more</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="calendar-box">
+                <div class="calendar-header">December 2025</div>
+                <table class="calendar">
+                    <thead>
+                        <tr>
+                            <th>Sun</th>
+                            <th>Mon</th>
+                            <th>Tue</th>
+                            <th>Wed</th>
+                            <th>Thu</th>
+                            <th>Fri</th>
+                            <th>Sat</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td></td>
+                            <td>1</td>
+                            <td>2</td>
+                            <td>3</td>
+                            <td>4</td>
+                            <td>5</td>
+                            <td>6</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>8</td>
+                            <td>9</td>
+                            <td>10</td>
+                            <td>11</td>
+                            <td>12</td>
+                            <td>13</td>
+                        </tr>
+                        <tr>
+                            <td>14</td>
+                            <td>15</td>
+                            <td>16</td>
+                            <td>17</td>
+                            <td>18</td>
+                            <td>19</td>
+                            <td>20</td>
+                        </tr>
+                        <tr>
+                            <td>21</td>
+                            <td>22</td>
+                            <td>23</td>
+                            <td>24</td>
+                            <td>25</td>
+                            <td>26</td>
+                            <td>27</td>
+                        </tr>
+                        <tr>
+                            <td>28</td>
+                            <td>29</td>
+                            <td>30</td>
+                            <td>31</td>
+                            <td class="today">1</td>
+                            <td>2</td>
+                            <td>3</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARDS SECTION -->
+    <section class="cards-section">
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-image">ISO Certificate Image Placeholder</div>
+                <div class="card-content">
+                    <h3 class="card-title">ISO Certificates</h3>
+                    <p class="card-description">FEPS obtained a series of ISO certificates...</p>
+                    <button class="card-button">Read More</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">Arabic Content Placeholder</div>
+                <div class="card-content">
+                    <h3 class="card-title">The Scientific Seminar</h3>
+                    <p class="card-description">Prof. Dr. Mahmoud Mahmud, will attend in the scientific seminar...</p>
+                    <button class="card-button">Read More</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">FEPS Badge Placeholder</div>
+                <div class="card-content">
+                    <h3 class="card-title">FEPS International Accreditation</h3>
+                    <p class="card-description">FEPS obtains an international accreditation...</p>
+                    <button class="card-button">Read More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY FACULTY SECTION -->
+    <section class="why-section">
+        <h2>WHY FACULTY OF ECONOMICS AND POLITICAL SCIENCE?</h2>
+        <div class="faces-grid">
+            <div class="faces-image"></div>
+            <div class="play-button"></div>
+        </div>
+    </section>
+
+    <!-- FACTS SECTION -->
+    <section class="facts-section">
+        <h2 class="facts-title">FACTS & NUMBERS</h2>
+        <div class="facts-container">
+            <div class="fact">
+                <div class="fact-number">23,667+</div>
+                <div class="fact-label">Graduates</div>
+            </div>
+            <div class="fact">
+                <div class="fact-number">518+</div>
+                <div class="fact-label">International Graduates</div>
+            </div>
+            <div class="fact">
+                <div class="fact-number">430+</div>
+                <div class="fact-label">Faculty</div>
+            </div>
+            <div class="fact">
+                <div class="fact-number">28+</div>
+                <div class="fact-label">Post Graduates Program</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COLLABORATORS SECTION -->
+    <section class="collaborators-section">
+        <h2 class="collaborators-title">Collaborators</h2>
+        <div class="collaborators">
+            <div class="logo-box">Pantheon Sorbonne</div>
+            <div class="logo-box">The University of Chicago</div>
+            <div class="logo-box">DAAD</div>
+            <div class="logo-box">Universität Hamburg</div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>About</h3>
+                <a href="#admissions">Admissions</a>
+                <a href="#departments">Departments</a>
+                <a href="#students">Students</a>
+            </div>
+            <div class="footer-section">
+                <h3>Library</h3>
+                <a href="#research">Research</a>
+                <a href="#resources">Resources</a>
+                <a href="#services">Services</a>
+            </div>
+            <div class="footer-section">
+                <h3>News</h3>
+                <a href="#events">Events</a>
+                <a href="#directory">Directory</a>
+                <a href="#sitemap">Sitemap</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Faculty of Economics & Political Science<br>Cairo University</p>
+                <p>Tel: +20 (2) 3567 8910</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright © 2025 All rights reserved FEPS<br>Design Copyright © 2025. All rights reserved.</p>
+            <div class="social-icons">
+                <a href="#facebook">f</a>
+                <a href="#youtube">▶</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

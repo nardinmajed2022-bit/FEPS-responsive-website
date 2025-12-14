@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Faculty of Economics & Political Science</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-bg: #0f1923;
+            --dark-blue: #1a2a3f;
+            --teal: #16a085;
+            --light-gray: #f5f5f5;
+            --text-dark: #2c3e50;
+            --text-light: #ecf0f1;
+            --border-gray: #e0e0e0;
+            --error-red: #e74c3c;
+            --contact-dark: #2c3e50;
+        }
+
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: white;
+        }
+
+        /* Header */
+        header {
+            background: var(--dark-blue);
+            padding: clamp(8px, 3vw, 12px) clamp(12px, 4vw, 16px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: clamp(8px, 3vw, 16px);
+        }
+
+        .logo {
+            width: clamp(32px, 8vw, 40px);
+            height: clamp(32px, 8vw, 40px);
+            background: var(--teal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: clamp(12px, 3vw, 18px);
+            flex-shrink: 0;
+        }
+
+        .nav-top {
+            display: flex;
+            gap: clamp(10px, 2vw, 20px);
+            align-items: center;
+            color: var(--text-light);
+            font-size: clamp(10px, 2vw, 12px);
+        }
+
+        .nav-top a {
+            color: var(--text-light);
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-top a:hover {
+            color: var(--teal);
+        }
+
+        .search-box {
+            display: flex;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .search-box input {
+            padding: clamp(4px, 2vw, 6px) clamp(6px, 2vw, 10px);
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: clamp(10px, 2vw, 12px);
+            min-width: clamp(80px, 20vw, 150px);
+        }
+
+        .search-box button {
+            padding: clamp(4px, 2vw, 6px) clamp(10px, 2vw, 14px);
+            background: var(--teal);
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: clamp(10px, 2vw, 12px);
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+
+        .search-box button:hover {
+            background: #0f7d61;
+        }
+
+        /* Main Navigation */
+        .main-nav {
+            background: var(--dark-bg);
+            padding: clamp(10px, 3vw, 15px) clamp(12px, 4vw, 24px);
+            display: flex;
+            gap: clamp(12px, 3vw, 30px);
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            justify-content: center;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        .main-nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: clamp(9px, 2vw, 11px);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+        }
+
+        .main-nav a:hover {
+            color: var(--teal);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(15,25,35,0.5), rgba(15,25,35,0.5)),
+                        url('/placeholder.svg?height=400&width=1400') center/cover;
+            background-attachment: fixed;
+            min-height: clamp(200px, 40vh, 350px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            color: white;
+            text-align: center;
+            padding: clamp(30px, 8vw, 50px) clamp(12px, 4vw, 16px);
+        }
+
+        .hero-content h1 {
+            font-size: clamp(28px, 6vw, 48px);
+            font-weight: 300;
+            letter-spacing: 1px;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: white;
+            padding: clamp(30px, 6vw, 50px) clamp(12px, 4vw, 24px);
+        }
+
+        .contact-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .contact-title {
+            font-size: clamp(20px, 5vw, 28px);
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: clamp(30px, 5vw, 40px);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(30px, 5vw, 40px);
+        }
+
+        /* Contact Info */
+        .contact-info {
+            background: var(--light-gray);
+            padding: clamp(20px, 4vw, 30px);
+            border-radius: 6px;
+        }
+
+        .contact-info h3 {
+            font-size: clamp(14px, 2.5vw, 16px);
+            color: var(--text-dark);
+            margin-bottom: clamp(15px, 3vw, 20px);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-item {
+            margin-bottom: clamp(12px, 2vw, 18px);
+            font-size: clamp(12px, 2vw, 14px);
+            line-height: 1.6;
+        }
+
+        .info-item a {
+            color: var(--teal);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .info-item a:hover {
+            color: #0f7d61;
+        }
+
+        .social-links {
+            display: flex;
+            gap: clamp(10px, 2vw, 15px);
+            margin-top: clamp(15px, 3vw, 20px);
+        }
+
+        .social-links a {
+            width: clamp(36px, 8vw, 44px);
+            height: clamp(36px, 8vw, 44px);
+            background: var(--teal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: clamp(18px, 4vw, 24px);
+            transition: background 0.2s;
+        }
+
+        .social-links a:hover {
+            background: #0f7d61;
+        }
+
+        /* Complaint Form */
+        .complaint-form {
+            background: var(--contact-dark);
+            padding: clamp(20px, 4vw, 30px);
+            border-radius: 6px;
+        }
+
+        .complaint-form h3 {
+            font-size: clamp(14px, 2.5vw, 16px);
+            color: white;
+            margin-bottom: clamp(20px, 3vw, 25px);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group {
+            margin-bottom: clamp(15px, 3vw, 20px);
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--teal);
+            font-size: clamp(11px, 2vw, 12px);
+            font-weight: 700;
+            margin-bottom: clamp(6px, 1vw, 8px);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: clamp(10px, 2vw, 12px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 4px;
+            background: rgba(255,255,255,0.05);
+            color: white;
+            font-size: clamp(12px, 2vw, 14px);
+            font-family: inherit;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--teal);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .form-group select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316a085' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 20px;
+            padding-right: clamp(30px, 6vw, 40px);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: clamp(100px, 20vw, 150px);
+        }
+
+        .form-submit {
+            background: var(--teal);
+            color: white;
+            padding: clamp(10px, 2vw, 12px) clamp(25px, 5vw, 35px);
+            border: none;
+            border-radius: 4px;
+            font-size: clamp(12px, 2vw, 14px);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+        }
+
+        .form-submit:hover {
+            background: #0f7d61;
+        }
+
+        .form-submit:active {
+            transform: scale(0.98);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-blue);
+            color: var(--text-light);
+            padding: clamp(20px, 5vw, 30px) clamp(12px, 4vw, 24px) clamp(10px, 3vw, 15px);
+            margin-top: clamp(40px, 8vw, 60px);
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: clamp(16px, 4vw, 24px);
+            margin-bottom: clamp(16px, 3vw, 24px);
+        }
+
+        .footer-section h3 {
+            font-size: clamp(11px, 2.5vw, 12px);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: clamp(8px, 2vw, 12px);
+            color: white;
+        }
+
+        .footer-section a {
+            display: block;
+            font-size: clamp(11px, 2.5vw, 12px);
+            color: var(--text-light);
+            text-decoration: none;
+            margin-bottom: clamp(4px, 1vw, 6px);
+            transition: color 0.2s;
+        }
+
+        .footer-section a:hover {
+            color: var(--teal);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: clamp(12px, 3vw, 16px);
+            text-align: center;
+            font-size: clamp(10px, 2vw, 11px);
+            color: #95a5a6;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: clamp(8px, 2vw, 12px);
+            justify-content: center;
+            margin-top: clamp(8px, 2vw, 12px);
+        }
+
+        .footer-social a {
+            width: clamp(24px, 5vw, 28px);
+            height: clamp(24px, 5vw, 28px);
+            background: var(--teal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            margin: 0;
+            transition: background 0.2s;
+            font-size: clamp(12px, 3vw, 14px);
+        }
+
+        .footer-social a:hover {
+            background: #0f7d61;
+        }
+
+        /* Responsive Layouts */
+        @media (min-width: 640px) {
+            .contact-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .contact-content {
+                grid-template-columns: 1fr 1.2fr;
+                gap: clamp(30px, 6vw, 50px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            header, .main-nav, .hero, .contact-section, footer {
+                padding-left: 12px !important;
+                padding-right: 12px !important;
+            }
+
+            .main-nav {
+                gap: 12px;
+                justify-content: flex-start;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+
+            .main-nav a {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo">FEPS</div>
+            <nav class="nav-top">
+                <a href="index.html">Home</a>
+                <a href="#about">About</a>
+                <a href="#events">Events</a>
+                <a href="contact.html">Contact Us</a>
+            </nav>
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <button>Go</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN NAV -->
+    <nav class="main-nav">
+        <a href="#about">ABOUT US</a>
+        <a href="#admissions">ADMISSIONS</a>
+        <a href="#departments">DEPARTMENTS</a>
+        <a href="#students">STUDENTS</a>
+        <a href="library.html">LIBRARY</a>
+        <a href="#research">RESEARCH</a>
+        <a href="#special">SPECIAL UNITS</a>
+        <a href="#services">E-SERVICES</a>
+        <a href="#news">NEWS</a>
+        <a href="#ar">AR</a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>CONTACT US</h1>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section">
+        <div class="contact-container">
+            <h2 class="contact-title">CONTACT US</h2>
+            
+            <div class="contact-content">
+                <!-- Contact Information -->
+                <div class="contact-info">
+                    <h3>Faculty Information</h3>
+                    
+                    <div class="info-item">
+                        <strong>Faculty of Economics & Political Science</strong><br>
+                        Cairo University<br>
+                        Egypt - Giza
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Postal Code:</strong> 12613
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Phone:</strong><br>
+                        35728055 / 35728116<br>
+                        <strong>Fax:</strong> 35711020
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Email:</strong><br>
+                        <a href="mailto:info@feps.edu.eg">info@feps.edu.eg</a>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="#facebook" title="Facebook">f</a>
+                        <a href="#youtube" title="YouTube">▶</a>
+                    </div>
+                </div>
+
+                <!-- Complaint Form -->
+                <div class="complaint-form">
+                    <h3>Report a Complaint</h3>
+                    
+                    <form onsubmit="handleSubmit(event)">
+                        <div class="form-group">
+                            <label for="category">Select Category *</label>
+                            <select id="category" name="category" required>
+                                <option value="">Choose a category...</option>
+                                <option value="staff">Staff - Tell us Your Complaint</option>
+                                <option value="student">Students - Tell us Your Complaint</option>
+                                <option value="employee">Employees - Tell us Your Complaint</option>
+                                <option value="other">Other - Tell us Your Complaint</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" placeholder="Your full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <input type="text" id="subject" name="subject" placeholder="Brief subject of your complaint" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" placeholder="Please describe your complaint in detail..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="form-submit">Send Complaint</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>ABOUT</h3>
+                <a href="#history">History</a>
+                <a href="#mission">Mission</a>
+                <a href="#vision">Vision</a>
+            </div>
+            <div class="footer-section">
+                <h3>ADMISSIONS</h3>
+                <a href="#apply">Apply Now</a>
+                <a href="#requirements">Requirements</a>
+                <a href="#fees">Fees</a>
+            </div>
+            <div class="footer-section">
+                <h3>DEPARTMENTS</h3>
+                <a href="#economics">Economics</a>
+                <a href="#political">Political Science</a>
+            </div>
+            <div class="footer-section">
+                <h3>CONTACT US</h3>
+                <p>Faculty of Economics & Political Science<br>
+                Cairo University<br>
+                Giza - Egypt<br>
+                35728055 / 35728116<br>
+                <a href="mailto:info@feps.edu.eg">info@feps.edu.eg</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright ©2025 All rights reserved to | FEPS</p>
+            <div class="footer-social">
+                <a href="#facebook">f</a>
+                <a href="#youtube">▶</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for submitting your complaint. We will review it shortly.');
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>

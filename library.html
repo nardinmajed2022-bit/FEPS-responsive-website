@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library - Faculty of Economics & Political Science</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-bg: #0f1923;
+            --dark-blue: #1a2a3f;
+            --teal: #16a085;
+            --light-gray: #f5f5f5;
+            --text-dark: #2c3e50;
+            --text-light: #ecf0f1;
+            --border-gray: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header from first code (FEPS design) */
+        header {
+            background: var(--dark-blue);
+            padding: clamp(8px, 3vw, 12px) clamp(12px, 4vw, 16px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: clamp(8px, 3vw, 16px);
+        }
+
+        .logo {
+            width: clamp(32px, 8vw, 40px);
+            height: clamp(32px, 8vw, 40px);
+            background: var(--teal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: clamp(12px, 3vw, 18px);
+            flex-shrink: 0;
+        }
+
+        .nav-top {
+            display: flex;
+            gap: clamp(10px, 2vw, 20px);
+            align-items: center;
+            color: var(--text-light);
+            font-size: clamp(10px, 2vw, 12px);
+        }
+
+        .nav-top a {
+            color: var(--text-light);
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-top a:hover {
+            color: var(--teal);
+        }
+
+        .search-box {
+            display: flex;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .search-box input {
+            padding: clamp(4px, 2vw, 6px) clamp(6px, 2vw, 10px);
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: clamp(10px, 2vw, 12px);
+            min-width: clamp(80px, 20vw, 150px);
+        }
+
+        .search-box button {
+            padding: clamp(4px, 2vw, 6px) clamp(10px, 2vw, 14px);
+            background: var(--teal);
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: clamp(10px, 2vw, 12px);
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+
+        .search-box button:hover {
+            background: #0f7d61;
+        }
+
+        /* Main nav from first code */
+        .main-nav {
+            background: var(--dark-bg);
+            padding: clamp(10px, 3vw, 15px) clamp(12px, 4vw, 24px);
+            display: flex;
+            gap: clamp(12px, 3vw, 30px);
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            justify-content: center;
+        }
+
+        .main-nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: clamp(9px, 2vw, 11px);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+        }
+
+        .main-nav a:hover {
+            color: var(--teal);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(15,25,35,0.6), rgba(15,25,35,0.6)),
+                        url('/placeholder.svg?height=400&width=1400') center/cover;
+            background-attachment: fixed;
+            min-height: clamp(250px, 50vh, 400px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            color: white;
+            text-align: center;
+            padding: clamp(30px, 8vw, 50px) clamp(12px, 4vw, 16px);
+        }
+
+        .hero-content h1 {
+            font-size: clamp(28px, 7vw, 48px);
+            font-weight: 600;
+        }
+
+        /* Main Content (keeping original library page styles with minor adjustments) */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: clamp(30px, 6vw, 50px) clamp(12px, 4vw, 24px);
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: clamp(20px, 5vw, 32px);
+            margin-bottom: 40px;
+            color: var(--teal);
+            font-weight: 600;
+        }
+
+        /* Search Boxes */
+        .search-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .search-box-item {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .search-header {
+            padding: 15px;
+            color: white;
+            font-weight: bold;
+            font-size: clamp(12px, 2.5vw, 14px);
+        }
+
+        .search-header.green { background-color: #27ae60; }
+        .search-header.dark { background-color: #2c3e50; }
+        .search-header.orange { background-color: #f39c12; }
+
+        .search-content {
+            padding: 20px;
+        }
+
+        .search-content input,
+        .search-content select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            font-size: clamp(12px, 2.5vw, 13px);
+        }
+
+        .search-btn {
+            background-color: var(--teal);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: clamp(11px, 2vw, 13px);
+        }
+
+        .search-content a {
+            color: var(--teal);
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            padding: 20px;
+            font-size: clamp(12px, 2.5vw, 13px);
+        }
+
+        /* Main Section with Sidebar */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .library-info h2,
+        .services-overview h3,
+        .sidebar h3 {
+            color: var(--teal);
+            margin-bottom: 15px;
+            font-size: clamp(14px, 3vw, 16px);
+            font-weight: 600;
+        }
+
+        .library-info p,
+        .services-overview ul,
+        .sidebar p {
+            color: #555;
+            margin-bottom: 15px;
+            font-size: clamp(12px, 2.5vw, 14px);
+            text-align: justify;
+        }
+
+        .services-overview ul {
+            margin-left: 20px;
+            list-style: disc;
+        }
+
+        .sidebar {
+            background-color: var(--light-gray);
+            padding: 20px;
+            border-radius: 6px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar a {
+            color: var(--teal);
+            text-decoration: none;
+            font-size: clamp(12px, 2.5vw, 13px);
+        }
+
+        .sidebar a:hover {
+            text-decoration: underline;
+        }
+
+        .office-info {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        /* Free Links Section */
+        .free-links {
+            margin-bottom: 40px;
+        }
+
+        .free-links h3 {
+            color: var(--teal);
+            margin-bottom: 20px;
+            font-size: clamp(16px, 4vw, 18px);
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+        }
+
+        .link-btn {
+            padding: 15px;
+            text-align: center;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: clamp(11px, 2vw, 12px);
+            border-radius: 3px;
+            transition: opacity 0.2s;
+        }
+
+        .link-btn:hover {
+            opacity: 0.9;
+        }
+
+        .red { background-color: #e74c3c; }
+        .blue { background-color: #3498db; }
+        .purple { background-color: #9b59b6; }
+        .cyan { background-color: #1abc9c; }
+        .green { background-color: #27ae60; }
+        .orange { background-color: #e67e22; }
+        .yellow { background-color: #f1c40f; color: #333; }
+
+        /* Footer (using FEPS style from first code) */
+        footer {
+            background: var(--dark-blue);
+            color: var(--text-light);
+            padding: clamp(20px, 5vw, 30px) clamp(12px, 4vw, 24px) clamp(10px, 3vw, 15px);
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: clamp(16px, 4vw, 24px);
+            margin-bottom: clamp(16px, 3vw, 24px);
+        }
+
+        .footer-section h3 {
+            font-size: clamp(11px, 2.5vw, 12px);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: clamp(8px, 2vw, 12px);
+            color: white;
+        }
+
+        .footer-section a {
+            display: block;
+            font-size: clamp(11px, 2.5vw, 12px);
+            color: var(--text-light);
+            text-decoration: none;
+            margin-bottom: clamp(4px, 1vw, 6px);
+            transition: color 0.2s;
+        }
+
+        .footer-section a:hover {
+            color: var(--teal);
+        }
+
+        .footer-section p {
+            font-size: clamp(11px, 2.5vw, 12px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: clamp(12px, 3vw, 16px);
+            text-align: center;
+            font-size: clamp(10px, 2vw, 11px);
+            color: #95a5a6;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: clamp(8px, 2vw, 12px);
+            justify-content: center;
+            margin-top: clamp(8px, 2vw, 12px);
+        }
+
+        .social-icons a {
+            width: clamp(24px, 5vw, 28px);
+            height: clamp(24px, 5vw, 28px);
+            background: var(--teal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: clamp(12px, 3vw, 14px);
+            transition: background 0.2s;
+        }
+
+        .social-icons a:hover {
+            background: #0f7d61;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .main-nav {
+                justify-content: flex-start;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER (from first code) -->
+    <header>
+        <div class="header-container">
+            <div class="logo">FEPS</div>
+            <nav class="nav-top">
+                <a href="index.html">Home</a>
+                <a href="#about">About</a>
+                <a href="#events">Events</a>
+                <a href="contact.html">Contact Us</a>
+            </nav>
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <button>Go</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN NAV (from first code) -->
+    <nav class="main-nav">
+        <a href="#about">ABOUT US</a>
+        <a href="#admissions">ADMISSIONS</a>
+        <a href="#departments">DEPARTMENTS</a>
+        <a href="#students">STUDENTS</a>
+        <a href="library.html">LIBRARY</a>
+        <a href="#research">RESEARCH</a>
+        <a href="#special">SPECIAL UNITS</a>
+        <a href="#services">E-SERVICES</a>
+        <a href="#news">NEWS</a>
+        <a href="#more">All</a>
+    </nav>
+
+    <!-- Hero Section (simplified for Library page) -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>LIBRARY</h1>
+        </div>
+    </section>
+
+    <!-- Main Content (original library page content) -->
+    <div class="container">
+        <h2 class="page-title">LIBRARY</h2>
+
+        <!-- Search Boxes -->
+        <div class="search-section">
+            <div class="search-box-item">
+                <div class="search-header green">SEARCH THESIS</div>
+                <div class="search-content">
+                    <input type="text" placeholder="Search Text">
+                    <select>
+                        <option>Publish Date</option>
+                    </select>
+                    <button class="search-btn">SEARCH</button>
+                </div>
+            </div>
+
+            <div class="search-box-item">
+                <div class="search-header dark">SEARCH BOOKS</div>
+                <div class="search-content">
+                    <a href="#search-books">Click Here</a>
+                </div>
+            </div>
+
+            <div class="search-box-item">
+                <div class="search-header orange">HERITAGE LIBRARY</div>
+                <div class="search-content">
+                    <a href="#heritage">Click Here</a>
+                    <p>This Library has OAU arabic books.<br>Use will open the Magic Wand</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Section with Sidebar -->
+        <div class="main-content">
+            <div class="library-info">
+                <p>The library has been supplied with Arabic and foreign language books and journals that could be browsed using the computer. The capacities of librarians have been upgraded so they would be able to help others access books. Reading facilities have been provided and maintained.</p>
+
+                <p>The library has acquired information sources: books, periodicals, daily papers, dissertations, technical reports, conference papers and publications of international organizations. Materials cover the disciplines of economics, statistics, political science, public administration, computers, and international law in English, Arabic, French and German. It also has a section for the publications of EPS research centers in addition to set of publications of the Arab Studies Center.</p>
+
+                <div class="services-overview">
+                    <h3>Services Overview</h3>
+                    <ul>
+                        <li>Guiding students and teaching staff to books.</li>
+                        <li>Preparing lists of new acquisitions and distributes them to teaching staff.</li>
+                        <li>Supervising reading spaces, hall for Arabic books, foreign books, journals and dissertations.</li>
+                        <li>Classifying materials according to Dewy decimal system and other Anglo-Saxon systems.</li>
+                        <li>Organizing external borrowing of books.</li>
+                        <li>Supplying library with new materials through purchase or donations.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#intpub">International Publishing Guide</a></li>
+                    <li><a href="#egknow">Egyptian Knowledge Bank</a></li>
+                    <li><a href="#central">Central Library-CU</a></li>
+                    <li><a href="#eguni">Egyptian Universities Libraries</a></li>
+                    <li><a href="#digital">Digital Library</a></li>
+                    <li><a href="#journals">Database scientific journals</a></li>
+                </ul>
+
+                <div class="office-info">
+                    <h3>Office/Delivery Address</h3>
+                    <p><strong>Library</strong></p>
+                    <p>Faculty of Economics & Political Science<br>Cairo University, Giza, Egypt</p>
+                    <p><strong>Phone/Fax</strong></p>
+                    <p>Phone: 202 - 35718668<br>Fax: 202 - 35711020</p>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Free Useful Links -->
+        <div class="free-links">
+            <h3>Free Useful Links</h3>
+            <div class="links-grid">
+                <a href="#proquest" class="link-btn red">ProQuest</a>
+                <a href="#arabingis" class="link-btn blue">Arabingi's</a>
+                <a href="#eric" class="link-btn purple">ERIC</a>
+                <a href="#eglibraries" class="link-btn blue">Egyptian Libraries</a>
+                <a href="#pldrive" class="link-btn green">Pldrive</a>
+                <a href="#freepdf" class="link-btn blue">Freefilpdf</a>
+                <a href="#findpdoc" class="link-btn cyan">FindpdIoc</a>
+                <a href="#pdfsearch" class="link-btn purple">Pdfsearcneme</a>
+                <a href="#worldcat" class="link-btn cyan">Worldcat</a>
+                <a href="#ebtheme" class="link-btn green">Ebthemstube</a>
+                <a href="#sswat" class="link-btn yellow">Sswat</a>
+                <a href="#uomu" class="link-btn blue">uomutansiryah</a>
+                <a href="#techfore" class="link-btn green">tech-fare</a>
+                <a href="#kutubpdf" class="link-btn green">kutub-pdf</a>
+                <a href="#nlavus" class="link-btn yellow">Nlavus</a>
+                <a href="#worldwide" class="link-btn yellow">WorldWideScience</a>
+                <a href="#ghosbah" class="link-btn blue">Ghosbah</a>
+                <a href="#mind" class="link-btn orange">Mind</a>
+                <a href="#inter" class="link-btn cyan">Inter</a>
+                <a href="#sciencedirect" class="link-btn orange">Sciencedirect</a>
+                <a href="#sam" class="link-btn blue">Sam</a>
+                <a href="#britlibrary" class="link-btn red">British Library</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER (from first code) -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>About</h3>
+                <a href="#admissions">Admissions</a>
+                <a href="#departments">Departments</a>
+                <a href="#students">Students</a>
+            </div>
+            <div class="footer-section">
+                <h3>Library</h3>
+                <a href="#research">Research</a>
+                <a href="#resources">Resources</a>
+                <a href="#services">Services</a>
+            </div>
+            <div class="footer-section">
+                <h3>News</h3>
+                <a href="#events">Events</a>
+                <a href="#directory">Directory</a>
+                <a href="#sitemap">Sitemap</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Faculty of Economics & Political Science<br>Cairo University</p>
+                <p>Tel: +20 (2) 3567 8910</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright © 2025 All rights reserved FEPS<br>Design Copyright © 2025. All rights reserved.</p>
+            <div class="social-icons">
+                <a href="#facebook">f</a>
+                <a href="#youtube">▶</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
